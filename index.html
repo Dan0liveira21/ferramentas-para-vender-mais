@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#7C3AED">
+<title>Atelier das Velas — Toolkit Completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--roxo:#7C3AED;--roxo-dark:#5B21B6;--roxo-light:#EDE9FE;--rosa:#F472B6;--rosa-light:#FDF2F8;--creme:#FFFBF5;--text:#1C1C1E;--text-mid:#4B4B6B;--text-light:#9CA3AF;--verde:#10B981;--verde-light:#D1FAE5;--vermelho:#EF4444;--amarelo:#F59E0B;--amarelo-light:#FEF3C7;--white:#FFFFFF;--border:#E5E7EB;--tab-height:70px;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Nunito',sans-serif;background:var(--creme);color:var(--text);max-width:480px;margin:0 auto;min-height:100vh;overflow-x:hidden;}
+.app-header{background:linear-gradient(135deg,var(--roxo-dark) 0%,var(--roxo) 100%);padding:14px 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(91,33,182,0.3);}
+.header-top{display:flex;align-items:center;justify-content:space-between;}
+.app-logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.logo-text{font-family:'Playfair Display',serif;font-size:15px;color:white;font-weight:600;line-height:1.1;}
+.logo-sub{font-family:'Nunito',sans-serif;font-size:10px;color:rgba(255,255,255,0.65);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;}
+.header-badge{background:var(--rosa);color:white;font-size:10px;font-weight:800;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;}
+.screen{display:none;min-height:calc(100vh - 60px - var(--tab-height));padding-bottom:calc(var(--tab-height) + 16px);animation:fadeIn 0.25s ease;}
+.screen.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* HOME */
+.home-hero{background:linear-gradient(160deg,var(--roxo-dark) 0%,var(--roxo) 60%,var(--rosa) 100%);padding:28px 20px 36px;text-align:center;position:relative;overflow:hidden;}
+.home-hero::before{content:'🕯️';position:absolute;font-size:120px;opacity:0.06;right:-20px;top:-10px;}
+.home-emoji{font-size:48px;margin-bottom:12px;display:block;}
+.home-hero h1{font-family:'Playfair Display',serif;font-size:22px;color:white;font-weight:700;margin-bottom:8px;line-height:1.3;}
+.home-hero h1 em{color:var(--rosa);font-style:italic;}
+.home-hero p{font-size:13px;color:rgba(255,255,255,0.8);line-height:1.6;max-width:300px;margin:0 auto;}
+.home-cards{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.home-card{background:white;border-radius:16px;padding:18px 14px;text-align:center;cursor:pointer;border:2px solid transparent;transition:all 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.home-card:active{border-color:var(--roxo);transform:translateY(-2px);box-shadow:0 8px 20px rgba(124,58,237,0.15);}
+.home-card-icon{font-size:28px;margin-bottom:10px;display:block;}
+.home-card h3{font-size:13px;font-weight:800;color:var(--text);margin-bottom:4px;}
+.home-card p{font-size:11px;color:var(--text-light);line-height:1.4;}
+.home-tip{margin:0 16px 20px;background:linear-gradient(135deg,var(--roxo-light),var(--rosa-light));border-radius:14px;padding:16px;border-left:4px solid var(--roxo);}
+.home-tip-title{font-size:12px;font-weight:800;color:var(--roxo);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;}
+.home-tip p{font-size:13px;color:var(--text-mid);line-height:1.5;}
+
+/* HEADERS DE SEÇÃO */
+.sec-header{padding:20px 16px;color:white;text-align:center;}
+.sec-header.roxo{background:linear-gradient(135deg,var(--roxo-dark),var(--roxo));}
+.sec-header.rosa{background:linear-gradient(135deg,var(--rosa),var(--roxo));}
+.sec-header.verde{background:linear-gradient(135deg,#065F46,var(--verde));}
+.sec-header.misto{background:linear-gradient(135deg,var(--roxo-dark),var(--rosa));}
+.sec-header h2{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:4px;}
+.sec-header p{font-size:13px;opacity:0.8;}
+.sec-body{padding:16px;}
+
+/* INPUTS */
+.input-group{margin-bottom:14px;}
+.input-label{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;display:block;}
+.input-hint{font-size:11px;color:var(--text-light);font-weight:400;}
+.input-wrapper{display:flex;align-items:center;background:white;border:2px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color 0.2s;}
+.input-wrapper:focus-within{border-color:var(--roxo);}
+.input-prefix,.input-suffix{padding:12px;font-size:13px;font-weight:700;color:var(--text-light);background:#F9FAFB;white-space:nowrap;}
+.input-prefix{border-right:1px solid var(--border);}
+.input-suffix{border-left:1px solid var(--border);}
+.input-wrapper input,.input-wrapper select{flex:1;border:none;outline:none;padding:12px;font-size:15px;font-weight:700;color:var(--text);font-family:'Nunito',sans-serif;background:white;width:100%;}
+.input-wrapper select{cursor:pointer;}
+.btn-main{width:100%;background:linear-gradient(135deg,var(--rosa) 0%,var(--roxo) 100%);color:white;border:none;border-radius:16px;padding:17px;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px;font-family:'Nunito',sans-serif;box-shadow:0 8px 20px rgba(124,58,237,0.3);transition:all 0.2s;}
+.btn-main:active{transform:scale(0.98);}
+.btn-secondary{width:100%;background:none;border:2px solid var(--border);border-radius:16px;padding:13px;font-size:14px;font-weight:700;color:var(--text-light);cursor:pointer;margin-top:10px;font-family:'Nunito',sans-serif;transition:all 0.2s;}
+
+/* RESULTADO SIMULADOR */
+.result-box{display:none;margin-top:20px;border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(124,58,237,0.2);animation:slideUp 0.3s ease;}
+.result-box.show{display:block;}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.result-header-sim{background:linear-gradient(135deg,var(--roxo-dark),var(--roxo));padding:20px;text-align:center;color:white;}
+.result-header-sim h3{font-size:12px;opacity:0.8;margin-bottom:4px;text-transform:uppercase;letter-spacing:1px;}
+.result-big{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;color:white;line-height:1;}
+.result-big sup{font-size:20px;vertical-align:top;margin-top:10px;display:inline-block;}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;background:white;}
+.result-item{padding:14px;text-align:center;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.result-item:nth-child(even){border-right:none;}
+.result-item:nth-child(n+3){border-bottom:none;}
+.result-item-label{font-size:10px;color:var(--text-light);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px;}
+.result-item-value{font-size:17px;font-weight:800;color:var(--text);}
+.result-item-value.verde{color:var(--verde);}
+.result-item-value.roxo{color:var(--roxo);}
+.result-item-value.rosa{color:var(--rosa);}
+.result-msg{background:var(--verde-light);padding:14px 16px;display:flex;align-items:flex-start;gap:10px;}
+.result-msg p{font-size:13px;color:#065F46;font-weight:600;line-height:1.5;}
+
+/* CHECKLIST */
+.checklist-progress{margin:16px;background:white;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.progress-title{font-size:13px;font-weight:800;color:var(--text);}
+.progress-pct{font-size:13px;font-weight:800;color:var(--roxo);}
+.progress-bar{height:8px;background:#F3F4F6;border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--rosa),var(--roxo));border-radius:4px;transition:width 0.5s ease;}
+.checklist-phase{margin:0 16px 16px;}
+.phase-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--roxo);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.phase-title::after{content:'';flex:1;height:1px;background:var(--roxo-light);}
+.check-item{background:white;border-radius:14px;padding:14px 16px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.05);transition:all 0.2s;border:2px solid transparent;}
+.check-item.done{background:#F0FDF4;border-color:var(--verde);}
+.check-box{width:24px;height:24px;border-radius:8px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;margin-top:1px;}
+.check-item.done .check-box{background:var(--verde);border-color:var(--verde);}
+.check-checkmark{color:white;font-size:13px;display:none;}
+.check-item.done .check-checkmark{display:block;}
+.check-content{}
+.check-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.check-item.done .check-title{color:var(--verde);text-decoration:line-through;}
+.check-desc{font-size:12px;color:var(--text-light);line-height:1.4;}
+.checklist-reset{margin:0 16px 16px;}
+
+/* CALENDÁRIO */
+.cal-filter{margin:16px 16px 0;display:flex;gap:8px;flex-wrap:wrap;}
+.cal-filter-btn{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;border:2px solid var(--border);background:white;cursor:pointer;font-family:'Nunito',sans-serif;transition:all 0.2s;color:var(--text-mid);}
+.cal-filter-btn.active{background:var(--roxo);border-color:var(--roxo);color:white;}
+.cal-body{padding:16px;}
+.cal-month{margin-bottom:20px;}
+.cal-month-title{font-size:14px;font-weight:800;color:var(--roxo);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.cal-month-title::after{content:'';flex:1;height:1px;background:var(--roxo-light);}
+.cal-event{background:white;border-radius:14px;padding:14px 16px;margin-bottom:8px;box-shadow:0 2px 6px rgba(0,0,0,0.05);display:flex;gap:12px;align-items:flex-start;}
+.cal-event.alta{border-left:4px solid var(--rosa);}
+.cal-event.media{border-left:4px solid var(--amarelo);}
+.cal-event.baixa{border-left:4px solid var(--verde);}
+.cal-event-date{background:var(--roxo-light);color:var(--roxo);font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;white-space:nowrap;text-align:center;min-width:40px;}
+.cal-event-info{flex:1;}
+.cal-event-name{font-size:14px;font-weight:800;color:var(--text);margin-bottom:2px;}
+.cal-event-velas{font-size:12px;color:var(--text-mid);margin-bottom:4px;line-height:1.4;}
+.cal-event-badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;}
+.badge-alta{background:#FDF2F8;color:#9D174D;}
+.badge-media{background:var(--amarelo-light);color:#92400E;}
+.badge-baixa{background:var(--verde-light);color:#065F46;}
+.cal-countdown{margin:16px;background:linear-gradient(135deg,var(--roxo-dark),var(--roxo));border-radius:16px;padding:16px;color:white;text-align:center;}
+.cal-countdown-title{font-size:11px;opacity:0.7;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.cal-countdown-event{font-size:15px;font-weight:800;margin-bottom:8px;}
+.cal-countdown-days{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;line-height:1;}
+.cal-countdown-sub{font-size:12px;opacity:0.7;margin-top:4px;}
+
+/* SCRIPTS */
+.scripts-cats{padding:12px 16px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;}
+.scripts-cats::-webkit-scrollbar{display:none;}
+.script-cat-btn{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:700;border:2px solid var(--border);background:white;cursor:pointer;font-family:'Nunito',sans-serif;white-space:nowrap;transition:all 0.2s;color:var(--text-mid);}
+.script-cat-btn.active{background:var(--roxo);border-color:var(--roxo);color:white;}
+.scripts-body{padding:16px;}
+.script-card{background:white;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.script-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.script-title{font-size:14px;font-weight:800;color:var(--text);}
+.script-channel{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.ch-whats{background:#D1FAE5;color:#065F46;}
+.ch-insta{background:#FDF2F8;color:#9D174D;}
+.ch-feira{background:var(--amarelo-light);color:#92400E;}
+.ch-todos{background:var(--roxo-light);color:var(--roxo-dark);}
+.script-context{font-size:12px;color:var(--text-light);margin-bottom:10px;font-style:italic;}
+.script-text{background:var(--creme);border-radius:10px;padding:14px;font-size:13px;color:var(--text-mid);line-height:1.7;white-space:pre-wrap;border-left:3px solid var(--roxo);}
+.script-actions{display:flex;gap:8px;margin-top:12px;}
+.btn-copy{flex:1;background:var(--roxo-light);color:var(--roxo);border:none;border-radius:10px;padding:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:all 0.2s;}
+.btn-copy:active{background:var(--roxo);color:white;}
+.btn-copy.copied{background:var(--verde);color:white;}
+.script-tip{background:var(--roxo-light);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:12px;color:var(--roxo-dark);font-weight:600;}
+
+/* TABS */
+.bottom-tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:var(--tab-height);background:white;border-top:1px solid var(--border);display:flex;z-index:200;box-shadow:0 -4px 20px rgba(0,0,0,0.08);}
+.tab-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:all 0.2s;padding:8px 4px;border:none;background:none;position:relative;}
+.tab-icon{font-size:20px;transition:transform 0.2s;}
+.tab-label{font-size:10px;font-weight:700;color:var(--text-light);transition:color 0.2s;}
+.tab-item.active .tab-label{color:var(--roxo);}
+.tab-item.active .tab-icon{transform:scale(1.15);}
+.tab-item.active::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:3px;background:linear-gradient(90deg,var(--rosa),var(--roxo));border-radius:0 0 4px 4px;}
+
+.section-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--roxo);margin:20px 0 10px;display:flex;align-items:center;gap:6px;}
+.section-tag::after{content:'';flex:1;height:1px;background:var(--roxo-light);}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="app-logo">
+      <div class="logo-icon">🕯️</div>
+      <div>
+        <div class="logo-text">Atelier das Velas</div>
+        <div class="logo-sub">Toolkit Completo</div>
+      </div>
+    </div>
+    <div class="header-badge">PRO</div>
+  </div>
+</header>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div class="home-hero">
+    <span class="home-emoji">⚡</span>
+    <h1>Seu <em>Toolkit</em> completo</h1>
+    <p>Ferramentas para você vender mais, se organizar e crescer o seu negócio de velas.</p>
+  </div>
+  <div class="home-cards">
+    <div class="home-card" onclick="goTo('simulador')">
+      <span class="home-card-icon">🎯</span>
+      <h3>Simulador</h3>
+      <p>Calcule sua renda mensal estimada</p>
+    </div>
+    <div class="home-card" onclick="goTo('checklist')">
+      <span class="home-card-icon">✅</span>
+      <h3>Checklist</h3>
+      <p>Etapas para sua primeira venda</p>
+    </div>
+    <div class="home-card" onclick="goTo('calendario')">
+      <span class="home-card-icon">📅</span>
+      <h3>Calendário</h3>
+      <p>Datas e épocas para vender mais</p>
+    </div>
+    <div class="home-card" onclick="goTo('scripts')">
+      <span class="home-card-icon">💬</span>
+      <h3>Scripts</h3>
+      <p>Mensagens prontas para vender</p>
+    </div>
+  </div>
+  <div class="home-tip">
+    <div class="home-tip-title">💡 Dica do dia</div>
+    <p>Quem responde o cliente em menos de 5 minutos tem 3x mais chance de fechar a venda. Use os scripts prontos para responder rápido e profissional.</p>
+  </div>
+</div>
+
+<!-- SIMULADOR -->
+<div id="screen-simulador" class="screen">
+  <div class="sec-header roxo">
+    <h2>🎯 Simulador de Lucro</h2>
+    <p>Veja quanto você pode ganhar por mês</p>
+  </div>
+  <div class="sec-body">
+    <div class="input-group">
+      <label class="input-label">Quantas velas você quer fazer por semana? <span class="input-hint">seja realista</span></label>
+      <div class="input-wrapper">
+        <input type="number" id="sim_velas_semana" placeholder="10" min="1">
+        <div class="input-suffix">velas</div>
+      </div>
+    </div>
+    <div class="input-group">
+      <label class="input-label">Preço médio de venda por vela</label>
+      <div class="input-wrapper">
+        <div class="input-prefix">R$</div>
+        <input type="number" id="sim_preco" placeholder="45,00" step="0.01" min="0">
+      </div>
+    </div>
+    <div class="input-group">
+      <label class="input-label">Custo médio de materiais por vela</label>
+      <div class="input-wrapper">
+        <div class="input-prefix">R$</div>
+        <input type="number" id="sim_custo" placeholder="12,00" step="0.01" min="0">
+      </div>
+    </div>
+    <div class="input-group">
+      <label class="input-label">Taxa da plataforma de venda</label>
+      <div class="input-wrapper">
+        <select id="sim_taxa">
+          <option value="0">Venda direta / WhatsApp — 0%</option>
+          <option value="5">Kiwify / Hotmart — ~5%</option>
+          <option value="10" selected>Shopee — ~10%</option>
+          <option value="15">Outros marketplaces — ~15%</option>
+        </select>
+      </div>
+    </div>
+    <div class="input-group">
+      <label class="input-label">% que você espera vender do que produz</label>
+      <div class="input-wrapper">
+        <input type="number" id="sim_conversao" placeholder="70" min="1" max="100">
+        <div class="input-suffix">%</div>
+      </div>
+    </div>
+    <button class="btn-main" onclick="simular()">🎯 Simular minha renda</button>
+    <button class="btn-secondary" onclick="resetSim()">↺ Limpar</button>
+
+    <div class="result-box" id="sim-resultado">
+      <div class="result-header-sim">
+        <h3>Renda líquida estimada por mês</h3>
+        <div class="result-big"><sup>R$</sup><span id="sim-renda">0</span></div>
+        <div style="font-size:12px;opacity:0.7;margin-top:4px" id="sim-sub"></div>
+      </div>
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-item-label">Velas/mês</div>
+          <div class="result-item-value" id="sim-total-velas">0</div>
+        </div>
+        <div class="result-item">
+          <div class="result-item-label">Faturamento</div>
+          <div class="result-item-value roxo" id="sim-faturamento">R$0</div>
+        </div>
+        <div class="result-item">
+          <div class="result-item-label">Custo total</div>
+          <div class="result-item-value" id="sim-custo-total">R$0</div>
+        </div>
+        <div class="result-item">
+          <div class="result-item-label">Lucro/vela</div>
+          <div class="result-item-value verde" id="sim-lucro-vela">R$0</div>
+        </div>
+      </div>
+      <div class="result-msg">
+        <span style="font-size:20px">💰</span>
+        <p id="sim-mensagem"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div id="screen-checklist" class="screen">
+  <div class="sec-header rosa">
+    <h2>✅ Checklist de Lançamento</h2>
+    <p>Siga as etapas e faça sua primeira venda</p>
+  </div>
+
+  <div class="checklist-progress">
+    <div class="progress-top">
+      <span class="progress-title">Seu progresso</span>
+      <span class="progress-pct" id="check-pct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="check-fill" style="width:0%"></div>
+    </div>
+    <div style="font-size:12px;color:var(--text-light);margin-top:8px" id="check-status">0 de 20 etapas concluídas</div>
+  </div>
+
+  <div class="checklist-phase">
+    <div class="phase-title">📦 Fase 1 — Materiais e Preparo</div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Escolher o tipo de cera</div><div class="check-desc">Parafina (mais barata) ou cera de soja (mais premium). Recomendamos começar com parafina.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Comprar os materiais básicos</div><div class="check-desc">Cera, essência, pavio, recipiente. Veja a lista de fornecedores na Calculadora.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Separar espaço de trabalho</div><div class="check-desc">Uma bancada limpa, longe de crianças e pets. Coloque jornal ou plástico no chão.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Ler as regras de segurança</div><div class="check-desc">Nunca deixe cera derretendo sem supervisão. Tenha extintor ou areia por perto.</div></div>
+    </div>
+  </div>
+
+  <div class="checklist-phase">
+    <div class="phase-title">🕯️ Fase 2 — Produção</div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Fazer a primeira receita do guia</div><div class="check-desc">Comece pela Vela de Lavanda — é a mais simples e a mais vendida.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Testar a queima da vela</div><div class="check-desc">Acenda por 30 minutos e observe se a chama está estável e o aroma está saindo bem.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Fazer um lote de 5 a 10 velas</div><div class="check-desc">Ter estoque mínimo antes de divulgar. Evita frustração de receber pedido sem ter produto.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Criar a embalagem e rótulo</div><div class="check-desc">Use Canva para criar um rótulo simples com nome, aroma e suas redes sociais.</div></div>
+    </div>
+  </div>
+
+  <div class="checklist-phase">
+    <div class="phase-title">📸 Fase 3 — Fotos e Conteúdo</div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Fotografar as velas com luz natural</div><div class="check-desc">Perto de janela, fundo branco ou de madeira. Tire pelo menos 5 fotos diferentes.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Gravar vídeo da vela acesa</div><div class="check-desc">10 a 30 segundos mostrando a chama e o ambiente. Funciona muito bem no Instagram e TikTok.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Editar as fotos no celular</div><div class="check-desc">Use Lightroom ou Snapseed. Aumente o brilho e o contraste levemente.</div></div>
+    </div>
+  </div>
+
+  <div class="checklist-phase">
+    <div class="phase-title">📱 Fase 4 — Perfil e Presença Digital</div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Criar perfil no Instagram</div><div class="check-desc">Conta comercial. Bio com: o que você vende, cidade e link de contato.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Postar as primeiras fotos</div><div class="check-desc">Mínimo 3 fotos antes de começar a divulgar. Perfil vazio afasta clientes.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Configurar WhatsApp Business</div><div class="check-desc">Adicione foto de perfil, horário de atendimento e mensagem automática de boas-vindas.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Criar catálogo no WhatsApp</div><div class="check-desc">Adicione seus produtos com foto, nome, descrição e preço. Facilita muito a venda.</div></div>
+    </div>
+  </div>
+
+  <div class="checklist-phase">
+    <div class="phase-title">💰 Fase 5 — Primeiras Vendas</div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Avisar amigos e família</div><div class="check-desc">As primeiras vendas geralmente vêm de conhecidos. Não tenha vergonha de divulgar.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Pedir feedback das primeiras clientes</div><div class="check-desc">Peça uma avaliação ou foto usando a vela. Guarde para usar como prova social.</div></div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"><span class="check-checkmark">✓</span></div>
+      <div class="check-content"><div class="check-title">Fazer a primeira venda! 🎉</div><div class="check-desc">Parabéns! Você é uma empreendedora de velas artesanais. Continue e escale.</div></div>
+    </div>
+  </div>
+
+  <div class="checklist-reset" style="padding:0 0 8px">
+    <button class="btn-secondary" onclick="resetChecklist()" style="margin-top:0">↺ Reiniciar checklist</button>
+  </div>
+</div>
+
+<!-- CALENDÁRIO -->
+<div id="screen-calendario" class="screen">
+  <div class="sec-header verde">
+    <h2>📅 Calendário de Vendas</h2>
+    <p>As melhores datas para vender velas</p>
+  </div>
+
+  <div id="cal-countdown" class="cal-countdown"></div>
+
+  <div class="cal-filter">
+    <button class="cal-filter-btn active" onclick="filterCal('todos', this)">Todas</button>
+    <button class="cal-filter-btn" onclick="filterCal('alta', this)">🔥 Alta demanda</button>
+    <button class="cal-filter-btn" onclick="filterCal('media', this)">📈 Média</button>
+    <button class="cal-filter-btn" onclick="filterCal('baixa', this)">📊 Nicho</button>
+  </div>
+
+  <div class="cal-body" id="cal-body"></div>
+</div>
+
+<!-- SCRIPTS -->
+<div id="screen-scripts" class="screen">
+  <div class="sec-header misto">
+    <h2>💬 Scripts de Vendas</h2>
+    <p>Mensagens prontas para copiar e usar agora</p>
+  </div>
+
+  <div class="scripts-cats">
+    <button class="script-cat-btn active" onclick="filterScripts('todos', this)">Todos</button>
+    <button class="script-cat-btn" onclick="filterScripts('primeiro_contato', this)">Primeiro contato</button>
+    <button class="script-cat-btn" onclick="filterScripts('follow_up', this)">Follow-up</button>
+    <button class="script-cat-btn" onclick="filterScripts('objecao', this)">Objeções</button>
+    <button class="script-cat-btn" onclick="filterScripts('fechamento', this)">Fechamento</button>
+    <button class="script-cat-btn" onclick="filterScripts('pos_venda', this)">Pós-venda</button>
+    <button class="script-cat-btn" onclick="filterScripts('feira', this)">Feira</button>
+    <button class="script-cat-btn" onclick="filterScripts('insta', this)">Instagram</button>
+  </div>
+
+  <div class="scripts-body" id="scripts-body"></div>
+</div>
+
+<!-- TABS -->
+<nav class="bottom-tabs">
+  <button class="tab-item active" onclick="goTo('home')" id="tab-home"><span class="tab-icon">🏠</span><span class="tab-label">Início</span></button>
+  <button class="tab-item" onclick="goTo('simulador')" id="tab-simulador"><span class="tab-icon">🎯</span><span class="tab-label">Simular</span></button>
+  <button class="tab-item" onclick="goTo('checklist')" id="tab-checklist"><span class="tab-icon">✅</span><span class="tab-label">Checklist</span></button>
+  <button class="tab-item" onclick="goTo('calendario')" id="tab-calendario"><span class="tab-icon">📅</span><span class="tab-label">Datas</span></button>
+  <button class="tab-item" onclick="goTo('scripts')" id="tab-scripts"><span class="tab-icon">💬</span><span class="tab-label">Scripts</span></button>
+</nav>
+
+<script>
+// NAV
+function goTo(screen){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));
+  document.getElementById('screen-'+screen).classList.add('active');
+  document.getElementById('tab-'+screen).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// SIMULADOR
+function fmt(v){return 'R$'+v.toFixed(2).replace('.',',');}
+function simular(){
+  const velasSemana=parseFloat(document.getElementById('sim_velas_semana').value)||0;
+  const preco=parseFloat(document.getElementById('sim_preco').value)||0;
+  const custo=parseFloat(document.getElementById('sim_custo').value)||0;
+  const taxa=parseFloat(document.getElementById('sim_taxa').value)||0;
+  const conv=parseFloat(document.getElementById('sim_conversao').value)||70;
+  if(!velasSemana||!preco){alert('Preencha pelo menos as velas por semana e o preço de venda.');return;}
+  const velasMes=velasSemana*4;
+  const velasVendidas=Math.floor(velasMes*(conv/100));
+  const faturamento=velasVendidas*preco;
+  const custoTotal=velasMes*custo;
+  const taxaVal=faturamento*(taxa/100);
+  const lucroLiquido=faturamento-custoTotal-taxaVal;
+  const lucroPorVela=preco-custo-(preco*(taxa/100));
+  document.getElementById('sim-renda').textContent=lucroLiquido.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  document.getElementById('sim-total-velas').textContent=velasVendidas+' un';
+  document.getElementById('sim-faturamento').textContent=fmt(faturamento);
+  document.getElementById('sim-custo-total').textContent=fmt(custoTotal+taxaVal);
+  document.getElementById('sim-lucro-vela').textContent=fmt(lucroPorVela);
+  document.getElementById('sim-sub').textContent=velasVendidas+' velas vendidas · '+velasMes+' produzidas';
+  let msg='';
+  if(lucroLiquido<300)msg='Boa largada! Para aumentar o lucro, tente vender mais ou reduzir custos comprando materiais em maior quantidade.';
+  else if(lucroLiquido<800)msg='Excelente! Com essa renda você já paga contas importantes. Continue crescendo sua base de clientes.';
+  else msg='Incrível! Você tem potencial para transformar isso em um negócio sólido. Considere escalar a produção.';
+  document.getElementById('sim-mensagem').textContent=msg;
+  const r=document.getElementById('sim-resultado');
+  r.classList.add('show');
+  r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function resetSim(){document.querySelectorAll('#screen-simulador input').forEach(i=>i.value='');document.getElementById('sim-resultado').classList.remove('show');}
+
+// CHECKLIST
+let checkState=JSON.parse(localStorage.getItem('check_velas')||'{}');
+function toggleCheck(el){
+  const idx=Array.from(document.querySelectorAll('.check-item')).indexOf(el);
+  el.classList.toggle('done');
+  checkState[idx]=el.classList.contains('done');
+  localStorage.setItem('check_velas',JSON.stringify(checkState));
+  updateProgress();
+}
+function updateProgress(){
+  const all=document.querySelectorAll('.check-item');
+  const done=document.querySelectorAll('.check-item.done').length;
+  const pct=Math.round((done/all.length)*100);
+  document.getElementById('check-pct').textContent=pct+'%';
+  document.getElementById('check-fill').style.width=pct+'%';
+  document.getElementById('check-status').textContent=done+' de '+all.length+' etapas concluídas';
+}
+function resetChecklist(){if(confirm('Reiniciar o checklist?')){checkState={};localStorage.removeItem('check_velas');document.querySelectorAll('.check-item').forEach(i=>i.classList.remove('done'));updateProgress();}}
+function loadChecklist(){const items=document.querySelectorAll('.check-item');items.forEach((item,idx)=>{if(checkState[idx])item.classList.add('done');});updateProgress();}
+
+// CALENDÁRIO
+const eventos=[
+  {mes:'Janeiro',dia:'01/01',nome:'Ano Novo',velas:'Velas brancas e douradas, aromas de frescor e renovação. Kits de início de ano.',demanda:'alta'},
+  {mes:'Janeiro',dia:'06/01',nome:'Dia de Reis',velas:'Velas com aromas de especiarias — canela, cravo, baunilha.',demanda:'baixa'},
+  {mes:'Fevereiro',dia:'12/02',nome:'Dia dos Namorados (Japão/EUA)',velas:'Velas de massagem, aromas românticos — rosa, jasmim, baunilha. Kits de casal.',demanda:'media'},
+  {mes:'Fevereiro',dia:'14/02',nome:'Carnaval',velas:'Velas coloridas e festivas. Aromas tropicais — maracujá, coco, abacaxi.',demanda:'baixa'},
+  {mes:'Março',dia:'08/03',nome:'Dia Internacional da Mulher',velas:'Velas florais e de autocuidado. Kits premium com embalagem especial.',demanda:'media'},
+  {mes:'Março',dia:'19/03',nome:'Dia do Pai (vários países)',velas:'Velas masculinas — madeira, couro, café, uísque. Kits temáticos.',demanda:'media'},
+  {mes:'Abril',dia:'?/04',nome:'Páscoa',velas:'Velas em formato de ovo, aromas de chocolate e baunilha. Kits de presente.',demanda:'alta'},
+  {mes:'Maio',dia:'?/05',nome:'Dia das Mães',velas:'Maior data do artesanato! Velas florais, kits premium, embalagem especial.',demanda:'alta'},
+  {mes:'Junho',dia:'12/06',nome:'Dia dos Namorados',velas:'Velas de massagem, kits românticos, aromas sensuais — jasmim, ylang-ylang, rosa.',demanda:'alta'},
+  {mes:'Junho',dia:'?/06',nome:'Festa Junina',velas:'Velas com aromas de milho, pamonha, canela. Decorativas com tema caipira.',demanda:'media'},
+  {mes:'Julho',dia:'20/07',nome:'Dia do Amigo',velas:'Kits de 2 ou 3 velas com mensagem. Aromas alegres e energizantes.',demanda:'media'},
+  {mes:'Julho',dia:'28/07',nome:'Férias Escolares',velas:'Boa época para produzir estoque e testar receitas novas.',demanda:'baixa'},
+  {mes:'Agosto',dia:'10/08',nome:'Dia dos Pais',velas:'Velas masculinas — café, madeira, bourbon, tabaco. Kits com embalagem sóbria.',demanda:'alta'},
+  {mes:'Agosto',dia:'22/08',nome:'Dia do Folclore',velas:'Velas temáticas com aromas brasileiros — manjericão, alecrim, jabuticaba.',demanda:'baixa'},
+  {mes:'Setembro',dia:'07/09',nome:'Independência do Brasil',velas:'Velas com cores nacionais. Aromas de natureza brasileira.',demanda:'baixa'},
+  {mes:'Setembro',dia:'23/09',nome:'Início da Primavera',velas:'Velas florais — lavanda, rosa, jasmim. Cores claras e alegres.',demanda:'media'},
+  {mes:'Outubro',dia:'12/10',nome:'Dia das Crianças',velas:'Velas decorativas e seguras. Kits de presente para mães comprarem.',demanda:'media'},
+  {mes:'Outubro',dia:'31/10',nome:'Halloween',velas:'Velas pretas, laranjas e roxas. Aromas de especiarias e mistério — canela, cravo.',demanda:'media'},
+  {mes:'Novembro',dia:'?/11',nome:'Black Friday',velas:'Promoções e kits com desconto. Boa época para queimar estoque.',demanda:'alta'},
+  {mes:'Novembro',dia:'20/11',nome:'Dia da Consciência Negra',velas:'Velas em tons terrosos e afrocêntricos. Aromas de raízes e florais africanos.',demanda:'baixa'},
+  {mes:'Dezembro',dia:'08/12',nome:'Dia de Nossa Senhora',velas:'Velas brancas e azuis. Aromas sacros — incenso, mirra, rosas.',demanda:'media'},
+  {mes:'Dezembro',dia:'25/12',nome:'Natal',velas:'MAIOR DATA DO ANO! Velas de canela, pinho, frutas vermelhas. Kits premium.',demanda:'alta'},
+  {mes:'Dezembro',dia:'31/12',nome:'Réveillon',velas:'Velas brancas, douradas e prateadas. Aromas de renovação e frescor.',demanda:'alta'},
+];
+
+function renderCal(filtro){
+  const body=document.getElementById('cal-body');
+  const filtrados=filtro==='todos'?eventos:eventos.filter(e=>e.demanda===filtro);
+  let html='';let mesAtual='';
+  filtrados.forEach(e=>{
+    if(e.mes!==mesAtual){mesAtual=e.mes;html+=`<div class="cal-month-title">${e.mes}</div>`;}
+    const bdg=e.demanda==='alta'?'badge-alta':e.demanda==='media'?'badge-media':'badge-baixa';
+    const lbl=e.demanda==='alta'?'🔥 Alta demanda':e.demanda==='media'?'📈 Média demanda':'📊 Nicho';
+    html+=`<div class="cal-event ${e.demanda}">
+      <div class="cal-event-date">${e.dia}</div>
+      <div class="cal-event-info">
+        <div class="cal-event-name">${e.nome}</div>
+        <div class="cal-event-velas">${e.velas}</div>
+        <span class="cal-event-badge ${bdg}">${lbl}</span>
+      </div>
+    </div>`;
+  });
+  body.innerHTML=html;
+}
+
+function filterCal(filtro,btn){
+  document.querySelectorAll('.cal-filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCal(filtro);
+}
+
+function renderCountdown(){
+  const hoje=new Date();
+  const ano=hoje.getFullYear();
+  const proximas=[
+    {nome:'Dia dos Namorados',data:new Date(ano,5,12)},
+    {nome:'Dia dos Pais',data:new Date(ano,7,10)},
+    {nome:'Halloween',data:new Date(ano,9,31)},
+    {nome:'Black Friday',data:new Date(ano,10,28)},
+    {nome:'Natal',data:new Date(ano,11,25)},
+    {nome:'Réveillon',data:new Date(ano,11,31)},
+    {nome:'Dia das Mães',data:new Date(ano+1,4,11)},
+  ];
+  let proxima=proximas.find(p=>p.data>hoje);
+  if(!proxima)proxima=proximas[0];
+  const diff=Math.ceil((proxima.data-hoje)/(1000*60*60*24));
+  document.getElementById('cal-countdown').innerHTML=`
+    <div class="cal-countdown-title">⏰ Próxima grande data</div>
+    <div class="cal-countdown-event">${proxima.nome}</div>
+    <div class="cal-countdown-days">${diff}</div>
+    <div class="cal-countdown-sub">dias para se preparar</div>
+  `;
+}
+
+// SCRIPTS
+const scripts=[
+  {cat:'primeiro_contato',canal:'whats',titulo:'Boas-vindas após seguir no Instagram',contexto:'Quando alguém segue seu perfil e você quer iniciar uma conversa.',texto:`Oi, [nome]! Tudo bem? 😊
+
+Vi que você nos seguiu no Instagram e fico muito feliz com isso! 🕯️
+
+Sou a [seu nome], artesã de velas aromáticas aqui de [cidade].
+
+Faço velas com cera vegetal, essências naturais e muito carinho. Cada vela é feita à mão, de forma totalmente artesanal.
+
+Quer dar uma olhada no que temos disponível? Posso te enviar nosso catálogo! 🌸`,tip:'Personalize com o nome da pessoa e sua cidade. Mensagens personalizadas têm muito mais retorno.'},
+  {cat:'primeiro_contato',canal:'whats',titulo:'Resposta para "quanto custa?"',contexto:'Quando a pessoa pergunta o preço pelo Instagram ou WhatsApp.',texto:`Oi, [nome]! Que bom que você se interessou! 😍
+
+As nossas velas aromáticas artesanais custam a partir de R$[preço] e cada uma é feita com muito cuidado.
+
+Temos disponível:
+🌸 Lavanda — relaxamento e sono tranquilo
+🍊 Laranja e canela — energia e bom humor
+🌿 Eucalipto e menta — frescor e leveza
+☕ Café com baunilha — aconchego e concentração
+
+Cada vela dura em média [X] horas e o aroma fica pela casa inteira ✨
+
+Você tem algum preferido? Posso fazer no aroma que você mais gosta!`,tip:'Sempre mencione os benefícios antes do preço. A pessoa precisa sentir o valor antes de ver o número.'},
+  {cat:'primeiro_contato',canal:'whats',titulo:'Abordagem para divulgação no grupo',contexto:'Para enviar em grupos de WhatsApp de amigos, bairro ou família.',texto:`Oi pessoal! 🕯️
+
+Comecei a fazer velas aromáticas artesanais e estou adorando! As primeiras ficaram lindas e o cheiro é incrível.
+
+Faço sob encomenda, com aromas variados:
+🌸 Florais — lavanda, rosa, jasmim
+🍋 Cítricos — laranja, limão, bergamota  
+🌿 Naturais — eucalipto, menta, alecrim
+☕ Especiais — café, baunilha, canela
+
+Perfeito para presentear ou para deixar a sua casa perfumada! 🏠✨
+
+Quem tiver interesse, me chama no privado! Faço sob encomenda e entrego [na sua cidade / pelo Correios].`,tip:'Em grupos familiares ou de amigos use um tom mais pessoal e íntimo. Compartilhe sua história.'},
+  {cat:'primeiro_contato',canal:'insta',titulo:'Resposta para comentário "Amei!"',contexto:'Quando alguém comenta positivamente em uma publicação sua.',texto:`Que presente ler isso, [nome]! 🥰 Fico tão feliz quando as pessoas se conectam com as velas!
+
+Essa aqui é a [nome da vela] com aroma de [aroma] — perfeita para [benefício].
+
+Você pode pedir a sua pelo link da bio ou me chamar aqui mesmo no direct! 🕯️✨`,tip:'Responda TODOS os comentários positivos. Isso aumenta o alcance da publicação e mostra que você é atenciosa.'},
+  {cat:'primeiro_contato',canal:'insta',titulo:'Direct para quem curtiu várias fotos',contexto:'Quando percebe que alguém curte muitas das suas publicações.',texto:`Oi, [nome]! Vi que você tem curtido nossas velas e fico muito feliz com isso 🥰
+
+Você tem algum aroma favorito? Posso te contar mais sobre cada um e o que cada vela faz pelo ambiente e pelo seu bem-estar 🕯️
+
+Me conta — você buscaria mais relaxamento, energia ou um presente especial para alguém?`,tip:'Abordagem por interesse real. Não soe vendedora logo de cara — demonstre interesse genuíno primeiro.'},
+  {cat:'follow_up',canal:'todos',titulo:'Follow-up 24h após orçamento',contexto:'Quando enviou preços e a pessoa não respondeu após 1 dia.',texto:`Oi, [nome]! Tudo bem? 😊
+
+Só passando para saber se você teve alguma dúvida sobre as velas ou sobre o pedido! 🕯️
+
+Se quiser, posso te mostrar fotos de outros aromas ou te contar mais sobre como cada um funciona.
+
+Estou à disposição! 🌸`,tip:'Follow-up leve e sem pressão. Nunca pergunte diretamente "você vai comprar?" — isso afasta o cliente.'},
+  {cat:'follow_up',canal:'todos',titulo:'Follow-up 3 dias após sem resposta',contexto:'Terceiro contato quando a pessoa sumiu após demonstrar interesse.',texto:`Oi, [nome]! 🕯️
+
+Sei que a vida fica corrida às vezes, então só vim dar um oi!
+
+Essa semana fizemos uma vela nova de [aroma] que ficou simplesmente incrível — acho que você ia amar!
+
+Quando quiser conversar, estou aqui 🌸`,tip:'Não mencione que ela não respondeu. Finja que é um contato novo sobre uma novidade — isso é mais natural e menos invasivo.'},
+  {cat:'follow_up',canal:'todos',titulo:'Follow-up com oferta especial',contexto:'Quando a pessoa ficou na dúvida por causa do preço.',texto:`Oi, [nome]! 😊
+
+Lembrei de você hoje porque estou com uma promoção especial essa semana!
+
+Compra 2 velas e ganha um sachê aromático de brinde 🎁
+
+Pensei em você na hora! Seria uma oportunidade para experimentar dois aromas diferentes e ainda ganhar um presente.
+
+Tem interesse? 🕯️`,tip:'Crie promoções reais e específicas. Promoções vagas ("está em promoção") convencem menos do que benefícios concretos.'},
+  {cat:'objecao',canal:'todos',titulo:'"Está caro"',contexto:'Quando a cliente diz que o preço está alto.',texto:`Entendo perfeitamente, [nome]! 😊
+
+Vou te contar uma coisa — as nossas velas são feitas com cera vegetal de soja, que é mais cara que a parafina comum, mas queima de forma muito mais limpa, sem fumaça e sem fuligem nas paredes.
+
+Além disso, cada vela dura em média [X] horas — isso dá [calcule] centavos por hora de aroma no ambiente.
+
+Comparando com uma vela comum de R$[preço baixo] que dura [Y] horas, a nossa acaba sendo mais econômica no longo prazo ✨
+
+E claro — cada uma é feita à mão, com carinho, e não por uma fábrica. 🕯️
+
+Quer que eu explique mais sobre os materiais que uso?`,tip:'Nunca peça desculpas pelo preço e nunca ofereça desconto imediatamente. Justifique o valor antes de qualquer concessão.'},
+  {cat:'objecao',canal:'todos',titulo:'"Vou pensar"',contexto:'Quando a cliente pede tempo para decidir.',texto:`Claro, sem pressão nenhuma! 😊
+
+Só te lembro que trabalho por encomenda e minha agenda de produção costuma fechar rápido nos finais de semana.
+
+Se você quiser garantir para uma data específica — um aniversário, o dia das mães, qualquer ocasião — me fala antes para eu reservar seu pedido 🕯️
+
+Mas sem pressa! Estou aqui quando você decidir 🌸`,tip:'Crie urgência real (agenda de produção, datas), não artificial. Cliente percebe quando a urgência é fabricada.'},
+  {cat:'objecao',canal:'todos',titulo:'"Não conheço seu trabalho"',contexto:'Quando a pessoa tem receio por não conhecer sua marca ainda.',texto:`Faz todo sentido querer conhecer melhor antes de comprar! 😊
+
+Olha, vou te mostrar algumas fotos e avaliações de clientes que já receberam as velas — assim você consegue ter uma ideia real de como ficam.
+
+[Envie fotos + prints de clientes satisfeitos]
+
+E se ainda assim quiser experimentar sem risco, posso fazer uma vela menor por [preço menor] — assim você testa o aroma e a qualidade antes de fazer um pedido maior! 🕯️`,tip:'Reduza o risco percebido oferecendo uma opção menor e mais acessível. Primeiro ela compra, depois fideliza.'},
+  {cat:'objecao',canal:'todos',titulo:'"Posso fazer em casa"',contexto:'Quando a cliente menciona que poderia fazer ela mesma.',texto:`Que incrível que você tem interesse em fazer também! 🕯️✨
+
+De fato, fazer velas é uma arte linda e muito acessível. Se um dia você quiser aprender, adoraria te indicar um material.
+
+Mas muita gente que aprende a fazer continua comprando também — porque às vezes a gente não tem tempo para produzir, ou quer um aroma específico que não domina ainda, ou simplesmente prefere receber pronto para presentear alguém especial 🎁
+
+Posso te mostrar o que tenho disponível para essa semana?`,tip:'Nunca diminua o interesse da cliente em aprender. Acolha e redirecione com gentileza.'},
+  {cat:'fechamento',canal:'todos',titulo:'Confirmação do pedido',contexto:'Quando a cliente decidiu comprar e você vai fechar o pedido.',texto:`Que ótimo, [nome]! Fico muito feliz! 😍🕯️
+
+Vou anotar o seu pedido:
+
+✅ [Produto e quantidade]
+✅ Aroma: [aroma escolhido]
+✅ Entrega: [forma de entrega]
+✅ Valor total: R$[valor]
+
+O pagamento pode ser feito via PIX para [sua chave] ou [outra forma].
+
+Assim que confirmar o pagamento, coloco na produção! Prazo de entrega: [X dias] 🌸
+
+Qualquer dúvida estou aqui!`,tip:'Sempre confirme o pedido por escrito. Evita confusões e mostra profissionalismo.'},
+  {cat:'fechamento',canal:'todos',titulo:'Mensagem após receber pagamento',contexto:'Confirmação assim que o Pix ou transferência é confirmado.',texto:`[Nome], pagamento confirmado! 🎉
+
+Sua vela de [aroma] já entrou em produção com todo carinho! 🕯️✨
+
+Prazo de entrega: [data prevista]
+
+Assim que estiver pronta eu te mando uma foto antes de embalar, tá? 📸
+
+Muito obrigada pela confiança! Tenho certeza que você vai amar 🥰`,tip:'Mensagem após pagamento é essencial. Elimina ansiedade do cliente e cria expectativa positiva.'},
+  {cat:'fechamento',canal:'todos',titulo:'Mensagem antes de enviar o pedido',contexto:'Quando a vela está pronta e será enviada ou entregue.',texto:`[Nome], novidades! 🕯️🎁
+
+Sua vela ficou uma lindeza! Olha como ficou:
+
+[Foto da vela pronta]
+
+Estou embalando agora com muito carinho para você 🌸
+
+[Se for envio]: Assim que postar no Correios, te mando o código de rastreio!
+[Se for entrega]: Podemos combinar a entrega para [data/hora]. Funciona para você?
+
+Mal posso esperar para saber o que você vai achar! 😍`,tip:'Fotos do produto pronto criam ansiedade positiva e aumentam muito as chances de recompra e indicação.'},
+  {cat:'pos_venda',canal:'todos',titulo:'Follow-up 3 dias após receber o pedido',contexto:'Para saber se a cliente gostou e colher feedback.',texto:`Oi, [nome]! Tudo bem? 😊
+
+Já faz uns dias que você recebeu sua velinha e fico curiosa — o que achou? 🕯️
+
+O aroma está do jeito que você esperava? 🌸
+
+Adoro saber quando as clientes gostam — e se tiver qualquer coisa que não ficou perfeito, me fala sem cerimônia que a gente resolve juntas!`,tip:'Follow-up pós-venda é fundamental para fidelizar. Cliente que volta vale 5x mais do que conquistar um novo.'},
+  {cat:'pos_venda',canal:'todos',titulo:'Pedido de avaliação / depoimento',contexto:'Quando a cliente já recebeu e demonstrou que gostou.',texto:`[Nome], fico tão feliz que você amou! 🥰🕯️
+
+Posso te pedir um favorzinho? 
+
+Se você puder me mandar uma fotinho da vela acesa na sua casa e uma palavrinha sobre o que achou — seja aqui mesmo no WhatsApp ou nos comentários do Instagram — iria me ajudar muito a mostrar para outras pessoas! 📸✨
+
+Sua opinião vale muito para mim 🌸
+
+E qualquer dia que quiser fazer outro pedido, tenho sempre aromas novos chegando!`,tip:'Peça depoimento de forma natural e pessoal, não robótica. Ofereça facilidade — no WhatsApp mesmo já serve.'},
+  {cat:'pos_venda',canal:'todos',titulo:'Oferta de recompra com novidade',contexto:'Para reativar clientes que compraram há mais de 30 dias.',texto:`Oi, [nome]! Saudade! 🕯️
+
+Queria te contar que criamos um aroma novo aqui no ateliê e pensei em você na hora!
+
+É uma vela de [aroma novo] — [descreva brevemente o aroma e o benefício]. Ficou simplesmente maravilhosa!
+
+Quer uma foto? Tenho poucas unidades disponíveis dessa primeira leva 🌸`,tip:'Reativação de clientes antigos tem taxa de conversão muito maior que prospecção. Priorize quem já comprou.'},
+  {cat:'feira',canal:'feira',titulo:'Abordagem de quem para na banca',contexto:'Quando alguém para para olhar na feira sem dizer nada.',texto:`Oi! Pode pegar para sentir o cheiro, fique à vontade! 🕯️
+
+Cada uma tem um aroma diferente — essa aqui é de [aroma], perfeita para [benefício]. 
+
+Tem algum aroma que você gosta mais? Florais, cítricos, amadeirados...?`,tip:'Nunca aborde com "posso ajudar?" — a pessoa sempre diz não. Convide para interagir e faça uma pergunta aberta.'},
+  {cat:'feira',canal:'feira',titulo:'Explicando o produto na feira',contexto:'Quando a pessoa quer saber mais sobre as velas.',texto:`Essas são velas aromáticas feitas totalmente à mão, com cera vegetal de soja e essências naturais 🌿
+
+A diferença para uma vela industrial é que essa aqui:
+✅ Não solta fumaça preta
+✅ Não mancha as paredes
+✅ O aroma é muito mais intenso e natural
+✅ Dura em média [X] horas
+
+E cada uma é feita por mim, uma por uma, com carinho 🕯️
+
+Essa que você está segurando é a favorita das clientes — o aroma de [aroma] é incrível!`,tip:'Em feira, a pessoa quer ver, tocar e cheirar. Encoraje o contato físico com o produto — isso acelera a decisão de compra.'},
+  {cat:'feira',canal:'feira',titulo:'Fechamento na feira',contexto:'Quando a pessoa está gostando mas hesita em comprar.',texto:`Essa é mesmo uma das favoritas! 🕯️
+
+Se quiser, posso fazer um kit com essas duas — fica um presentinho lindo e você ainda aproveita melhor.
+
+Aceito PIX, dinheiro ou cartão! 😊`,tip:'Na feira, não dê tempo para a pessoa ir embora e "pensar". Sugira uma combinação ou kit e facilite o pagamento.'},
+  {cat:'insta',canal:'insta',titulo:'Legenda para foto de vela acesa',contexto:'Caption para publicar uma foto bonita de vela acesa.',texto:`Às vezes tudo que você precisa é de uma vela acesa e um momento só seu. 🕯️
+
+Essa é a [nome da vela] — com aroma de [aroma]. Ela foi criada para [benefício: relaxar / dar energia / acolher].
+
+Feita à mão, com cera vegetal e essência natural. Sem fumaça, sem fuligem, só aroma puro e luz.
+
+Disponível por R$[preço]. Encomendas pelo link na bio ou no direct! 🌸
+
+#velasartesanais #velasaromaticas #artesanato #rendaextra #velasfeitoamao`,tip:'Legendas que criam conexão emocional antes de mostrar o produto convertem muito mais do que começar pelo preço.'},
+  {cat:'insta',canal:'insta',titulo:'Legenda para vídeo do processo',contexto:'Para publicar um vídeo mostrando a vela sendo feita.',texto:`Tem algo de muito especial em criar algo com as próprias mãos. 🕯️✨
+
+Aqui é o processo de nascimento de uma vela de [aroma] — da cera derretida ao aroma que vai perfumar a sua casa.
+
+Cada vela leva [tempo] para ficar pronta. Nenhuma é igual à outra. E é exatamente isso que faz cada uma tão especial.
+
+Encomende a sua pelo link na bio! 🌸
+
+#velaartesanal #fazendovelas #artesanato #velasaromaticas #pequenaempresaria`,tip:'Vídeos do processo têm altíssimo engajamento. As pessoas adoram ver como algo é feito — isso cria valor e conexão.'},
+  {cat:'insta',canal:'insta',titulo:'Legenda para datas comemorativas',contexto:'Para publicar próximo a uma data comemorativa.',texto:`[Data] está chegando e nada diz "eu pensei em você" como um presente feito à mão. 🎁🕯️
+
+Nossas velas aromáticas são o presente perfeito para quem:
+🌸 Ama um ambiente perfumado
+✨ Valoriza o artesanato
+💆 Merece um momento de autocuidado
+
+Faço sob encomenda e entrego em [prazo]. Encomende pelo link na bio ou no direct!
+
+Ainda dá tempo 🕯️✨`,tip:'Posts de datas comemorativas devem ser feitos com 2 a 3 semanas de antecedência para capturar quem planeja com calma.'},
+];
+
+function renderScripts(filtro){
+  const body=document.getElementById('scripts-body');
+  const filtrados=filtro==='todos'?scripts:scripts.filter(s=>s.cat===filtro||s.canal===filtro);
+  let html='';
+  filtrados.forEach((s,idx)=>{
+    const chClass=s.canal==='whats'?'ch-whats':s.canal==='insta'?'ch-insta':s.canal==='feira'?'ch-feira':'ch-todos';
+    const chLabel=s.canal==='whats'?'💬 WhatsApp':s.canal==='insta'?'📸 Instagram':s.canal==='feira'?'🏪 Feira':'📱 Todos';
+    html+=`<div class="script-card" id="sc-${idx}">
+      <div class="script-card-header">
+        <div class="script-title">${s.titulo}</div>
+        <div class="script-channel ${chClass}">${chLabel}</div>
+      </div>
+      <div class="script-context">📌 ${s.contexto}</div>
+      <div class="script-text">${s.texto}</div>
+      <div class="script-tip">💡 ${s.tip}</div>
+      <div class="script-actions">
+        <button class="btn-copy" onclick="copyScript(${idx}, this)">📋 Copiar mensagem</button>
+      </div>
+    </div>`;
+  });
+  body.innerHTML=html||'<div style="text-align:center;padding:40px;color:var(--text-light)">Nenhum script nessa categoria ainda.</div>';
+}
+
+function filterScripts(cat,btn){
+  document.querySelectorAll('.script-cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderScripts(cat);
+}
+
+function copyScript(idx,btn){
+  const texto=scripts[idx].texto;
+  navigator.clipboard.writeText(texto).then(()=>{
+    btn.textContent='✅ Copiado!';
+    btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='📋 Copiar mensagem';btn.classList.remove('copied');},2000);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');
+    ta.value=texto;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    btn.textContent='✅ Copiado!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='📋 Copiar mensagem';btn.classList.remove('copied');},2000);
+  });
+}
+
+// INIT
+loadChecklist();
+renderCal('todos');
+renderCountdown();
+renderScripts('todos');
+</script>
+</body>
+</html>
